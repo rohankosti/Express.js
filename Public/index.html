@@ -102,20 +102,20 @@
       // DELETE PRODUCT (Event Delegation)
       tbody.addEventListener("click", (e) => {
         // if (e.target.classList.contains("delete")) {
-        let index = e.target.getAttribute("data-index"); 
+        let index = e.target.getAttribute("data-index");
 
         let products = JSON.parse(localStorage.getItem("product"));
-      let sp =   products.splice(index, 1);
-  //  console.log(sp,"sp");
-   
+        let sp = products.splice(index, 1);
+        //  console.log(sp,"sp");
+
         localStorage.setItem("product", JSON.stringify(products));
         renderTable();
-        
+
       });
 
       // RENDER TABLE
       const renderTable = () => {
-        let products = JSON.parse(localStorage.getItem("product")) ;
+        let products = JSON.parse(localStorage.getItem("product"));
         tbody.innerHTML = "";
         products.forEach((item, index) => {
           tbody.innerHTML += `
@@ -126,9 +126,7 @@
               <td>${item.qty}</td>
               <td>${item.total}</td>
               <td>
-                <button class="btn btn-success edit" data-index="${index}">
-                  Edit
-                </button>
+               
                 <button class="btn btn-danger delete" data-index="${index}">
                   Delete
                 </button>
